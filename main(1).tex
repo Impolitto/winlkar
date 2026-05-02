@@ -1,0 +1,1209 @@
+\documentclass[12pt,a4paper]{report}
+
+% Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{tocloft}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{mdframed}
+\usepackage{pifont}
+\newcommand{\oui}{\textcolor{green!60!black}{\textbf{Oui}}}
+\newcommand{\non}{\textcolor{red}{\textbf{Non}}}
+\geometry{
+  top=2.5cm,
+  bottom=2.5cm,
+  left=3cm,
+  right=2.5cm
+}
+
+% Custom colors
+\definecolor{myblue}{RGB}{70, 130, 180}
+\definecolor{lightblue}{RGB}{230, 240, 255}
+\definecolor{mygray}{RGB}{245,245,245}
+\definecolor{priorityHigh}{RGB}{255, 80, 80}
+\definecolor{priorityMed}{RGB}{255, 200, 50}
+\definecolor{priorityLow}{RGB}{135, 206, 250}
+\definecolor{statusDone}{RGB}{80, 200, 80}
+\definecolor{myorange}{RGB}{255, 140, 0}
+\definecolor{tealcolor}{RGB}{0, 128, 128}
+
+% Hyperref setup
+\hypersetup{
+  colorlinks=true,
+  linkcolor=myblue,
+  urlcolor=myblue,
+  citecolor=myblue
+}
+
+% Header/footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small ISITCOM -- 2025/2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Chapter title formatting
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{myblue}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+% Framed box style for chapter conclusions
+\mdfdefinestyle{conclusionbox}{
+  backgroundcolor=lightblue,
+  linecolor=myblue,
+  linewidth=1pt,
+  leftmargin=0pt,
+  rightmargin=0pt,
+  innertopmargin=8pt,
+  innerbottommargin=8pt,
+  innerleftmargin=10pt,
+  innerrightmargin=10pt
+}
+
+\begin{document}
+
+% =============================================
+% TITLE PAGE
+% =============================================
+\begin{titlepage}
+  \centering
+  \textbf{MINISTERE DE L'ENSEIGNEMENT SUPERIEUR ET DE LA RECHERCHE SCIENTIFIQUE}\\[0.3cm]
+  \textbf{UNIVERSITE DE SOUSSE}\\[0.8cm]
+
+  {\Large\bfseries INSTITUT SUPERIEUR D'INFORMATIQUE\\
+  ET DES TECHNOLOGIES DE COMMUNICATION}\\[1cm]
+
+  % Upload isitcom_logo.png to Overleaf to enable this line:
+  % \includegraphics[width=3cm]{isitcom_logo}\\[1cm]
+
+  {\Huge\bfseries Rapport de projet de fin d'annnée}\\[0.6cm]
+
+  {\normalsize Présenté en vue de l'obtention du diplôme de Licence en Science de\\
+  l'Informatique (Computer Science)}\\[0.3cm]
+  {\normalsize Spécialité : Informatique et Multimédia}\\[1.2cm]
+  \includegraphics[width=0.25\textwidth]{logo.jpg}
+
+  \fcolorbox{myblue}{lightblue}{%
+    \parbox{0.8\textwidth}{\centering\Large\bfseries
+      Conception et développement d'une\\
+      Plateforme "WinLkar"
+    }
+  }\\[1.5cm]
+
+  {\normalsize Réalisé par :}\\[0.4cm]
+  {\large\bfseries
+    Alaa Eddine Kerkeni\\
+    Sadok Belhadj\\
+    Abdelaziz Youssef\\
+    Ahmed Neji\\
+    Mohamed Salah Mejri\\
+    Mohamed Karmous
+  }\\[1cm]
+
+  {\normalsize Année universitaire : 2025/2026}\\[0.2cm]
+
+  \rule{0.8\textwidth}{0.4pt}\\[0.2cm]
+  {\small Institut Supérieur d'Informatique et des Technologies de Communication\\
+  ISITCOM\\
+  Tél/Fax : +216 73 37 15 71 / +216 73 36 44 11}
+\end{titlepage}
+
+% =============================================
+% REMERCIEMENTS
+% =============================================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous tenons à exprimer notre profonde gratitude envers toutes les personnes qui ont
+contribué, de près ou de loin, à la réalisation de ce projet de fin d'année. Ce
+travail n'aurait pas pu voir le jour sans le soutien, les conseils et l'accompagnement
+bienveillant de nombreuses personnes.
+
+Nous adressons tout d'abord nos sincères remerciements à notre encadrant pédagogique (Amel Elbehi),
+qui a fait preuve d'une grande disponibilité et d'une patience remarquable tout au long
+de ce projet. Ses orientations précieuses, ses remarques constructives et son suivi
+rigoureux nous ont permis d'avancer dans les meilleures conditions possibles.
+
+Nous remercions également l'ensemble du corps enseignant de l'Institut Supérieur
+d'Informatique et des Technologies de Communication (ISITCOM) de Sousse, dont la
+qualité de l'enseignement dispensé durant nos années de formation nous a fourni les
+bases théoriques et pratiques indispensables à la réalisation de ce projet.
+
+Enfin, nous remercions tous nos camarades et amis qui ont partagé avec nous les
+moments difficiles comme les moments de réussite, et dont l'entraide et la solidarité
+ont rendu ce parcours encore plus enrichissant.
+\end{titlepage}
+% =============================================
+% TABLE OF CONTENTS
+% =============================================
+\tableofcontents
+\newpage
+
+% =============================================
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+Dans le cadre de la transformation numérique des services de transport public, le suivi en temps réel des véhicules constitue une problématique cruciale pour l'amélioration de l'expérience utilisateur. En effet, les usagers des transports en commun font face quotidiennement à des difficultés liées à l'incertitude des horaires, à l'absence d'information sur la position des bus, et à la difficulté de planifier leurs déplacements de manière efficace.
+
+Dans la région de Sousse notamment, les passagers n'ont aucun moyen numérique de savoir quand leur bus arrivera à l'arrêt. Cette lacune génère de la frustration, des temps d'attente prolongés et une sous-utilisation des transports en commun au profit de modes de transport individuels, ce qui aggrave la congestion et la pollution.
+
+C'est dans ce contexte que s'inscrit notre projet de fin d'études intitulé \textbf{WinLkar}, une application mobile Android de suivi de bus en temps réel. L'objectif principal est de concevoir et développer une solution complète permettant aux passagers de visualiser la position des bus actifs sur une carte interactive, d'estimer le temps d'arrivée aux arrêts et d'obtenir des informations détaillées sur chaque trajet.
+
+L'application repose sur une architecture moderne combinant une application native Android développée en Java, une base de données Firebase Realtime Database pour la synchronisation en temps réel des positions GPS, et une API REST Node.js avec Socket.IO pour la gestion avancée des utilisateurs, des trajets et des réclamations.
+
+Notre approche méthodologique est basée sur \textbf{Scrum}, une méthode agile permettant un développement itératif et incrémental organisé en sprints, favorisant la collaboration et la livraison régulière de fonctionnalités.
+
+Ce rapport est structuré en cinq chapitres principaux :
+\begin{itemize}
+  \item \textbf{Chapitre 1} : présente le cadre général du projet, la problématique et les objectifs.
+  \item \textbf{Chapitre 2} : décrit la conception et la spécification, incluant les diagrammes UML.
+  \item \textbf{Chapitre 3} : présente la méthodologie Scrum et la planification des sprints.
+  \item \textbf{Chapitre 4} : détaille la réalisation technique du Sprint 1 (application Android).
+  \item \textbf{Chapitre 5} : présente le Sprint 2 (backend API et fonctionnalités avancées).
+\end{itemize}
+% =============================================
+\chapter{Cadre général du projet}
+
+\section{Introduction}
+Ce premier chapitre pose le cadre général de notre projet de fin d'année. Nous y présentons le contexte dans lequel s'inscrit WinLkar, la problématique identifiée dans le domaine du transport urbain en Tunisie, les objectifs que nous nous sommes fixés, une étude comparative des solutions existantes, et enfin la solution que nous proposons ainsi que les outils de développement retenus.
+
+\section{Contexte du projet}
+Le transport en commun joue un rôle essentiel dans la mobilité urbaine, notamment dans des villes à forte densité comme Sousse, deuxième ville de Tunisie avec plus de 700 000 habitants dans son grand gouvernorat. Cependant, l'absence de systèmes d'information en temps réel sur la position des véhicules génère de l'incertitude et de la frustration chez les usagers.\\
+
+
+
+La pénétration des smartphones en Tunisie dépasse 80\% de la population selon les dernières statistiques, ce qui crée un terreau favorable au développement d'applications mobiles utiles. Pourtant, l'offre d'applications de transport en commun adaptées à la réalité tunisienne reste extrêmement limitée.\\
+
+Les utilisateurs des bus à Sousse et dans les villes avoisinantes (Monastir, Hammam Sousse, Akouda, Port El Kantaoui) doivent se fier aux affichages aux arrêts, souvent obsolètes, ou au bouche-à-oreille pour connaître les horaires. Cette situation est d'autant plus problématique pour les touristes qui fréquentent la région en grand nombre.\\
+
+
+Du côté des conducteurs, la gestion des trajets reste manuelle et peu coordonnée. Il n'existe aucun outil numérique permettant aux chauffeurs de communiquer efficacement leur position GPS aux passagers, ni de gérer les incidents en temps réel. Les centrales de bus ne disposent d'aucun tableau de bord permettant de visualiser l'ensemble de la flotte en temps réel.
+\section{Problématique}
+La problématique principale peut se formuler ainsi : comment concevoir une application mobile permettant de suivre en temps réel la position des bus, d'informer les passagers sur les trajets actifs et les temps d'arrivée estimés, tout en offrant aux conducteurs les outils nécessaires pour gérer efficacement leurs trajets, et aux administrateurs un tableau de bord centralisé ?
+
+Les problèmes spécifiques identifiés sont les suivants :
+
+\begin{itemize}
+  \item Absence d'information en temps réel sur la position des bus pour les passagers.
+  \item Impossibilité pour les passagers d'estimer le temps d'arrivée du bus à leur arrêt.
+  \item Manque d'outil numérique pour les conducteurs pour déclarer et gérer leurs trajets.
+  \item Absence de système de gestion centralisé pour les administrateurs.
+  \item Inexistence de mécanisme de réclamations et d'évaluation des trajets.
+  \item Absence de données cartographiques spécifiques au réseau de bus de Sousse.
+\end{itemize}
+
+
+\section{Objectifs du projet}
+L'objectif principal est de développer \textbf{WinLkar}, une application mobile Android complète offrant les fonctionnalités suivantes :
+
+\begin{itemize}
+  \item Permettre aux passagers de voir en temps réel tous les bus actifs sur une carte interactive Google Maps.
+  \item Calculer et afficher le temps d'arrivée estimé (ETA) pour chaque station d'un trajet.
+  \item Permettre aux conducteurs de déclarer le début et la fin d'un trajet et de partager leur position GPS.
+  \item Offrir un système d'authentification sécurisé avec gestion des rôles (passager, conducteur, administrateur).
+  \item Implémenter un système de notation et de réclamations pour les trajets.
+  \item Fournir un tableau de bord administrateur pour la gestion complète du système (bus, conducteurs, trajets, feedbacks).
+\end{itemize}
+
+\section{Étude de l'existant}
+\subsection{Présentation des solutions existantes}
+
+\textbf{Google Maps Transit} est l'application générale de navigation la plus utilisée au monde. Elle intègre les données de transport en commun dans certaines villes, mais ne propose pas de suivi en temps réel des bus dans les villes tunisiennes. Les données affichées sont statiques et basées sur des horaires préenregistrés.
+
+\textbf{Moovit} est une application spécialisée dans la planification de trajets en transport en commun. Elle agrège les données de plusieurs opérateurs à travers le monde. Cependant, elle n'est pas disponible pour la Tunisie et ne propose pas d'interface dédiée aux conducteurs.
+
+\textbf{Trafi} est une application similaire à Moovit, présente dans quelques villes européennes et d'Amérique latine. Elle n'est pas disponible en Tunisie et son modèle repose exclusivement sur des partenariats avec des opérateurs de transport.
+
+\textbf{Waze Carpool} se concentre sur le covoiturage et ne couvre pas les transports en commun.
+
+\subsection{Tableau comparatif}
+
+\begin{table}[H]
+  \centering
+  \caption{Comparaison des solutions existantes avec WinLkar}
+  \label{tab:comparaison}
+  \begin{tabular}{>{\bfseries}l c c c c}
+    \toprule
+    Critère & Google Maps & Moovit & Trafi & \textbf{WinLkar} \\
+    \midrule
+    Suivi temps réel des bus & \non & Partiel & Partiel & \textcolor{wingreen}{\checkmark} \\
+    Disponible en Tunisie & Partiel & \non & \non & \textcolor{wingreen}{\checkmark} \\
+    Interface conducteur & \non & \non & \non & \textcolor{wingreen}{\checkmark} \\
+    Gestion administrateur & \non & \non & \non & \textcolor{wingreen}{\checkmark} \\
+    ETA par arrêt & \non & \textcolor{wingreen}{\checkmark} & \textcolor{wingreen}{\checkmark} & \textcolor{wingreen}{\checkmark} \\
+    Système de réclamations & \non & \non & \non & \textcolor{wingreen}{\checkmark} \\
+    API REST ouverte & \non & \non & \non & \textcolor{wingreen}{\checkmark} \\
+    Gratuit pour l'utilisateur & \textcolor{wingreen}{\checkmark} & \textcolor{wingreen}{\checkmark} & \textcolor{wingreen}{\checkmark} & \textcolor{wingreen}{\checkmark} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\subsection{Conclusion de l'analyse}
+Cette analyse comparative montre clairement que les plateformes générales (STAGI,
+StageConnect, Stage Tunisie) se concentrent uniquement sur la mise en relation entre
+étudiants et entreprises, sans offrir de fonctionnalités de suivi académique interne.
+Les plateformes institutionnelles (FMT, ESPRIT) proposent une gestion plus complète
+mais restent fermées et spécifiques à leurs établissements respectifs. Notre solution
+se distingue en combinant les deux aspects : elle offre à la fois un suivi académique
+complet (demandes d'encadrement, dépôt de rapports, notation, soutenances) et un
+accès aux opportunités de stage publiées par les partenaires de l'ISITCOM, le tout
+dans une plateforme dédiée et adaptée aux besoins spécifiques de notre établissement.
+
+\section{Solution Proposée}
+
+Suite à l'analyse comparative des solutions existantes, nous proposons \textbf{WinLkar}, une solution en deux composantes complémentaires :
+
+\textbf{Composante 1 — Application Android native (Java)} utilisant Firebase Realtime Database pour le partage de position GPS en temps réel. Cette composante couvre les interfaces passager (carte interactive, liste des stations, ETA), conducteur (sélection d'itinéraire, diffusion GPS, gestion du trajet) et administrateur (tableau de bord, gestion de la flotte).
+
+\textbf{Composante 2 — Backend avec Google Cloud Platform} (Google Maps API + Google Firebase) offrant une API REST complète avec authentification JWT, gestion des rôles, système de réclamations, notifications et statistiques.
+
+\section{Environnement et Outils de Développement}
+
+\subsection{Android Studio}
+
+Android Studio est l'environnement de développement intégré (IDE) officiel pour le développement d'applications Android, basé sur IntelliJ IDEA. Il a été utilisé pour écrire le code Java de l'application mobile, concevoir les interfaces XML, tester sur émulateur et appareil physique, et déboguer les composants Android (FusedLocationProviderClient, Firebase SDK, Google Maps SDK).
+
+\subsection{Adobe Photoshop}
+
+Adobe Photoshop a été utilisé pour la conception visuelle du projet : création du logo WinLkar, design des icônes personnalisées des marqueurs de bus et d'arrêts sur la carte, maquettes des écrans (mockups) avant implémentation.
+
+\subsection{GitHub et Git}
+
+Git est le système de contrôle de version distribué utilisé pour suivre toutes les modifications du code source. GitHub a servi de plateforme d'hébergement centralisée, permettant à l'équipe de six développeurs de travailler en parallèle via un modèle de branches (une branche par fonctionnalité ou sprint).
+
+\subsection{Firebase}
+
+Firebase est la plateforme de développement mobile de Google utilisée pour plusieurs services dans WinLkar :
+
+\begin{itemize}
+  \item \textbf{Firebase Realtime Database} : base de données NoSQL synchronisée en temps réel, utilisée pour stocker et diffuser les positions GPS des bus actifs avec une latence minimale (inférieure à 200ms).
+  \item \textbf{Firebase Authentication} : infrastructure d'authentification sécurisée pour les conducteurs et administrateurs.
+  \item \textbf{Firebase Storage} : stockage des ressources statiques de l'application.
+\end{itemize}
+
+La structure \texttt{activeTrips/\{busId\}} permet une mise à jour instantanée visible par tous les passagers connectés en temps réel.
+
+\subsection{Google Maps Platform}
+
+La Google Maps Platform a été intégrée via deux SDK :
+
+\begin{itemize}
+  \item \textbf{Maps SDK for Android} : affichage de la carte interactive, placement des marqueurs de bus et de stations, gestion des InfoWindows et des interactions utilisateur.
+  \item \textbf{Places API} : autocomplétion des champs de recherche de lieux pour la sélection des points de départ et d'arrivée par le conducteur.
+\end{itemize}
+
+
+\subsection{Tableau récapitulatif des outils}
+
+\begin{table}[H]
+  \centering
+  \caption{Outils et technologies utilisés dans le projet WinLkar}
+  \label{tab:outils}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+    \toprule
+    Outil & Catégorie & Utilisation dans WinLkar \\
+    \midrule
+    Android Studio & IDE & Développement, test et débogage de l'application Android \\
+    Java (SDK 21) & Langage & Langage de programmation principal de l'app mobile \\
+    Adobe Photoshop & Design & Logo, icônes, maquettes UI \\
+    Git / GitHub & Versionnement & Suivi des modifications, branches de développement \\
+    Firebase Realtime DB & Base de données temps réel & Synchronisation GPS des bus actifs \\
+    Firebase Authentication & Authentification & Comptes conducteurs et administrateurs \\
+    Firebase Storage & Stockage & Ressources statiques \\
+    Google Maps SDK & Cartographie & Carte interactive, marqueurs, InfoWindows \\
+    Google Places API & Géolocalisation & Autocomplétion des points de trajet \\
+    Draw.io et StarUML & Modélisation & Diagrammes UML \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Dans ce chapitre, nous avons présenté le contexte général du projet WinLkar, la problématique rencontrée dans le suivi des transports en commun à Sousse, les objectifs du projet, une comparaison avec les solutions existantes, et les outils de développement utilisés. WinLkar se positionne comme une solution unique, combinant suivi temps réel, interface conducteur dédiée et panneau d'administration, spécifiquement conçue pour le contexte tunisien. Le chapitre suivant détaillera la conception et la spécification de la solution.
+
+
+% =============================================
+% INTRODUCTION GÉNÉRALE
+% =============================================
+
+
+% =============================================
+% CHAPTER 2
+\chapter{Conception et spécification du
+projet
+}
+
+\section{Introduction}
+
+Ce chapitre présente la phase de Sprint 0 du projet WinLkar : organisation de l'équipe, architecture technique, modélisation des données, besoins fonctionnels et non fonctionnels, Product Backlog et les diagrammes UML (cas d'utilisation, classes, séquence).
+
+\section{Organisation de l'Équipe}
+
+\subsection{Composition et rôles}
+
+L'équipe de développement WinLkar est composée de six membres ayant chacun des rôles bien définis dans le cadre de la méthode Scrum :
+
+\begin{table}[H]
+  \centering
+  \caption{Composition de l'équipe WinLkar}
+  \label{tab:equipe}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Rôle Scrum} & \textbf{Membre} \\
+    \midrule
+    Scrum Master & Sadok Belhadj \\
+    Product Owner & Administration ISITCOM \\
+    Développeur Backend (Google Cloud Platform) & Alaa Eddine Kerkeni \\
+    Développeur Android & Ahmed Neji \\
+    Développeur Android / UI & Abdelaziz Youssef \\
+    Développeur Full Stack & Mohamed Karmous \\
+    Développeur Android / Firebase & Mohamed Salah Mejri \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Outils de communication et de collaboration}
+
+Pour assurer une collaboration efficace entre les membres de l'équipe, les outils suivants ont été adoptés dès le Sprint~0 :
+
+\begin{itemize}
+  \item \textbf{Discord} : 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{discordlogo.png}
+\end{figure}
+  canal de communication principal pour les échanges quotidiens, les réunions de planification et les revues de sprint à distance ;
+  \item \textbf{GitHub} : 
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{GitHub-Logo.png}
+\end{figure}
+  plateforme de versionnement du code source et de gestion des branches de développement ;
+
+  \item \textbf{Google Docs} :
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{google-docs-icon-logo-symbol-free-png.png}
+\end{figure}
+  outil de rédaction collaborative pour les documents de spécifications et les comptes-rendus de réunion ;
+  \item \textbf{Draw.io} : 
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{drawio.png}
+\end{figure}
+  outil de modélisation UML pour la conception des diagrammes de cas d'utilisation et de classes.
+\end{itemize}
+
+\section{Mise en place de l'environnement de développement}
+
+\subsection{Installation et configuration des outils}
+
+Durant le Sprint~0, chaque membre de l'équipe a procédé à l'installation et à la configuration de l'environnement de développement local, afin de garantir une homogénéité des conditions de travail au sein de l'équipe. Les outils installés sont les suivants :
+
+\begin{itemize}
+ \item \textbf{Visual Studio Code} : 
+ \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{visual-studio-code-1.png}
+\end{figure}
+ éditeur de code principal, avec les extensions adaptées au développement web (HTML, CSS, JavaScript) ;
+  \item \textbf{Git} : 
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{git-2048.png}
+\end{figure}
+  outil de versionnement du code source, configuré avec les identifiants GitHub de chaque développeur ;
+  \item \textbf{Firebase CLI} : 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.2\textwidth]{Firebase-icon-Logo-PNG-SVG-Vector.png}
+\end{figure}
+interface en ligne de commande pour la configuration et le déploiement de la base de données Firebase ;
+  \item \textbf{Android Studio} :
+  \begin{figure}[H]
+  \centering
+  \includegraphics[width=0.4\textwidth]{Android-Studio-banner_1.original.png}
+\end{figure}
+  Android Studio, utilisé pour tester les interfaces développées.
+
+
+\end{itemize} \\
+\item \textbf{Inscrive.io} :
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.3\textwidth]{inscrive.png}
+\end{figure}
+Inscrive.io est un éditeur LaTeX en ligne gratuit permettant de rédiger et de compiler
+des documents LaTeX directement depuis le navigateur, sans installation préalable.
+Il offre une interface intuitive avec une prévisualisation en temps réel du document
+compilé. Nous avons utilisé Inscrive.io pour la rédaction et la mise en forme de notre
+rapport de fin d'année, en remplacement d'Overleaf.
+\item \textbf{Adobe Photoshop} :
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.3\textwidth]{photoshop-logo-png-open-2000.png}
+\end{figure}
+Adobe Photoshop est un logiciel professionnel de retouche et de création graphique
+développé par Adobe. Il permet de créer et de modifier des images, des logos et des
+icônes avec une grande précision. Dans le cadre de notre projet, nous avons utilisé
+Photoshop pour concevoir le logo de la plateforme ainsi que les différentes icônes
+utilisées dans l'interface utilisateur.
+\section{Architecture Technique}
+
+\subsection{Vue d'ensemble de l'architecture}
+
+L'architecture de WinLkar est une architecture à trois tiers :
+
+\begin{itemize}
+  \item \textbf{Tiers présentation} : Application Android native (Java), interface utilisateur passager, conducteur et administrateur.
+  \item \textbf{Tiers logique} : Firebase Realtime Database (temps réel) + API Google Maps(Directions + Places API) pour la logique métier.
+  \item \textbf{Tiers données} : Firebase Realtime Database.
+\end{itemize}
+
+
+
+\subsection{Stack technologique}
+
+\begin{table}[H]
+  \centering
+  \caption{Stack technologique de WinLkar}
+  \label{tab:stack}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Couche} & \textbf{Technologie} & \textbf{Rôle} \\
+    \midrule
+    Mobile & Android (Java) & Interface utilisateur passager, conducteur, admin \\
+    Cartographie & Google Maps SDK & Affichage des bus et stations sur carte interactive \\
+    Base de données temps réel & Firebase Realtime DB & Synchronisation GPS des positions GPS en direct \\
+    Authentification & Firebase Authentication & Sécurisation des comptes conducteurs et admin \\
+    Backend & Directions + Places & Google Maps API : utilisateurs, trajets, réclamations \\
+    Persistance & Google Firebase & Stockage des entités métier \\
+    Cache & Google Firebase & Requêtes géospatiales fréquentes \\
+    Temps réel backend & Google Firebase & Notifications push \\
+    Déploiement & Google Cloud Platforme & Orchestration des microservices \\
+    Versionnement & Git / GitHub & Suivi des modifications \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Diagramme de Cas d'Utilisation Global}
+
+Le diagramme de cas d'utilisation ci-dessous représente l'ensemble des interactions entre les trois acteurs principaux (Passager, Conducteur, Administrateur) et le système WinLkar.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/UseCaseDiagram1.jpg}
+  \caption{Diagramme de cas d'utilisation global — WinLkar}
+  \label{fig:ucd-global}
+\end{figure}
+
+\section{Diagramme de Classes}
+
+Le diagramme de classes représente les principales entités du système et leurs relations.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/diagsec2_2.png}
+  \caption{Diagramme de cas d'utilisation global — WinLkar}
+  \label{fig:ucd-global}
+\end{figure}
+
+\section{Diagramme de Séquence — Authentification}
+
+Ce diagramme décrit le processus d'authentification du conducteur via Firebase Authentication.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/diagsec2_4.png}
+  \caption{Diagramme de séquence — Authentification du conducteur}
+  \label{fig:seq-auth}
+\end{figure}
+
+\section{Diagramme de Séquence — Mise à jour GPS}
+
+Ce diagramme illustre le flux de mise à jour de position GPS du conducteur vers les passagers.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/sequence_2_demarrer_trajet.png}
+  \caption{Diagramme de séquence — Mise à jour GPS temps réel}
+  \label{fig:seq-gps}
+\end{figure}
+
+\section{Modélisation des Données}
+
+\subsection{Entités principales}
+
+Le modèle de données MongoDB comprend les entités suivantes :
+
+\begin{itemize}
+  \item \textbf{User} : uid, nom, email, mot de passe hashé (bcrypt), rôle (passenger | driver | admin), date de création.
+  \item \textbf{Bus} : busId, numéro, capacité, statut actif.
+  \item \textbf{Driver} : driverId, nom, busNumber, statut actif, référence vers User.
+  \item \textbf{ActiveTrip} (Firebase) : busId, routeFrom, routeTo, routeDescription, lat, lng, lastUpdated, active.
+  \item \textbf{Station} : nom, latitude, longitude, ordre dans le trajet.
+  \item \textbf{Feedback} : id, driverId, driverName, message, timestamp.
+  \item \textbf{TripRating} : ratingId, tripId, passengerName, note (1-5), commentaire.
+  \item \textbf{Complaint} : complaintId, type, sujet, message, priorité, statut, réponse.
+  \item \textbf{Notification} : notification système pour les utilisateurs.
+\end{itemize}
+
+\subsection{Schéma Firebase Realtime Database}
+
+La structure Firebase est organisée autour de nœuds clés. Le nœud principal \texttt{activeTrips} contient un sous-nœud par bus identifié par son \texttt{busId} (par exemple \texttt{BUS-001}). Chaque entrée stocke les informations du trajet en cours : le point de départ (\texttt{routeFrom}), la destination (\texttt{routeTo}), une description textuelle de l'itinéraire (\texttt{routeDescription}), la latitude et la longitude courantes du bus, un timestamp Unix de la dernière mise à jour GPS (\texttt{lastUpdated}), et un booléen \texttt{active} indiquant si le trajet est en cours. Les autres nœuds racine — \texttt{buses}, \texttt{drivers} et \texttt{feedbacks} — stockent respectivement les informations de la flotte, les comptes des conducteurs et les retours soumis par les passagers.
+
+\section{Besoins Fonctionnels}
+
+\subsection{Besoins du Passager}
+
+\begin{itemize}
+  \item Visualiser en temps réel tous les bus actifs sur une carte Google Maps.
+  \item Consulter les détails d'un bus (ID, description du trajet, ETA).
+  \item Voir la liste de toutes les stations disponibles dans la région de Sousse.
+  \item Rechercher une station par nom.
+  \item Trouver les bus les plus proches de sa position géographique.
+  \item Ajouter et gérer des trajets favoris.
+  \item Consulter l'historique de ses trajets.
+  \item Noter un trajet (1 à 5 étoiles) et laisser un commentaire.
+  \item Soumettre une réclamation concernant un trajet.
+  \item Recevoir et consulter des notifications.
+\end{itemize}
+
+\subsection{Besoins du Conducteur}
+
+\begin{itemize}
+  \item Se connecter avec son compte (rôle driver) via Firebase Authentication.
+  \item Sélectionner les points de départ et d'arrivée via Google Places Autocomplete.
+  \item Générer ou saisir un identifiant de bus unique.
+  \item Démarrer un trajet et partager sa position GPS en temps réel.
+  \item Mettre à jour la station courante et la prochaine station.
+  \item Terminer un trajet et retirer le bus de la liste active.
+\end{itemize}
+
+\subsection{Besoins de l'Administrateur}
+
+\begin{itemize}
+  \item Gérer les comptes des conducteurs (ajout, modification, suppression).
+  \item Gérer la flotte de bus (ajout, modification, suppression).
+  \item Visualiser les trajets actifs en temps réel.
+  \item Consulter et traiter les feedbacks et réclamations.
+  \item Accéder aux statistiques du système.
+\end{itemize}
+
+\section{Besoins Non Fonctionnels}
+
+\begin{itemize}
+  \item \textbf{Performance} : la mise à jour de la position GPS doit être visible par les passagers en moins de 500ms. Cache de Google Firebase pour les requêtes géospatiales fréquentes.
+  \item \textbf{Sécurité} : mots de passe hashés avec bcrypt (12 rounds). Authentification de Firebase DB avec expiration. Firebase Security Rules pour protéger les données sensibles.
+  \item \textbf{Scalabilité} : architecture de Google Cloud Platform permettant de passer à une architecture microservices.
+  \item \textbf{Disponibilité} : Firebase assure la synchronisation même en cas d'interruption courte du réseau grâce au cache local.
+  \item \textbf{Usabilité} : interface sombre et épurée adaptée à une utilisation en mobilité.
+  \item \textbf{Documentation} : Google Maps API disponible à \texttt{/app/services_json} pour tous les endpoints REST.
+\end{itemize}
+
+\section{Product Backlog}
+
+% ---- Sprint 1 Backlog ----
+\subsection*{\textcolor{winblue}{Sprint 1 — Fonctionnalités Core \& Temps Réel}}
+
+\begin{longtable}{>{\small\centering}p{1cm} >{\small}p{2cm} >{\small}p{6.5cm} >{\small\centering}p{1.8cm} >{\small\centering}p{1.2cm} >{\small\centering\arraybackslash}p{1.2cm}}
+  \caption{Product Backlog — Sprint 1 (9 User Stories)} \label{tab:backlog-s1} \\
+  \toprule
+  \textbf{ID} & \textbf{Acteur} & \textbf{Description (En tant que... je veux...)} & \textbf{Priorité} & \textbf{Sprint} & \textbf{Statut} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{6}{c}{\textit{Suite — Sprint 1}} \\
+  \toprule
+  \textbf{ID} & \textbf{Acteur} & \textbf{Description} & \textbf{Priorité} & \textbf{Sprint} & \textbf{Statut} \\
+  \midrule
+  \endhead
+  \rowcolor{winblue!8}
+  US01 & Passager & Créer un compte pour accéder aux fonctionnalités personnalisées de l'application & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  US02 & Passager & Me connecter à mon espace personnel avec mes identifiants & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  \rowcolor{winblue!8}
+  US03 & Conducteur & Gérer mes trajets et partager ma position GPS en temps réel & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  US04 & Conducteur & Sélectionner un itinéraire (départ/arrivée) via Google Places Autocomplete & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  \rowcolor{winblue!8}
+  US05 & Conducteur & Partager ma position GPS en continu toutes les 3 secondes & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  US06 & Passager & Voir tous les bus actifs sur une carte Google Maps interactive & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  \rowcolor{winblue!8}
+  US07 & Passager & Voir l'ETA estimé vers chaque arrêt calculé avec la formule de Haversine & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  US08 & Admin & Gérer les utilisateurs (conducteurs, bus) depuis le tableau de bord & Élevée & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  \rowcolor{winblue!8}
+  US09 & Conducteur & Terminer un trajet et retirer automatiquement le bus de la liste active & Moyenne & 1 & \textcolor{wingreen}{\checkmark\ Terminé} \\
+  \bottomrule
+\end{longtable}
+
+% ---- Sprint 2 Backlog ----
+\subsection*{\textcolor{winblue}{Sprint 2 — Services Backend \& Interaction Utilisateur}}
+
+\begin{longtable}{>{\small\centering}p{1cm} >{\small}p{2cm} >{\small}p{6.5cm} >{\small\centering}p{1.8cm} >{\small\centering}p{1.2cm} >{\small\centering\arraybackslash}p{1.2cm}}
+  \caption{Product Backlog — Sprint 2 (7 User Stories)} \label{tab:backlog-s2} \\
+  \toprule
+  \textbf{ID} & \textbf{Acteur} & \textbf{Description (En tant que... je veux...)} & \textbf{Priorité} & \textbf{Sprint} & \textbf{Statut} \\
+  \midrule
+  \endfirsthead
+  \multicolumn{6}{c}{\textit{Suite — Sprint 2}} \\
+  \toprule
+  \textbf{ID} & \textbf{Acteur} & \textbf{Description} & \textbf{Priorité} & \textbf{Sprint} & \textbf{Statut} \\
+  \midrule
+  \endhead
+  \rowcolor{wincyan!8}
+  US10 & Passager & Trouver les bus les plus proches de ma position géographique & Moyenne & 2 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  US11 & Passager & Ajouter un trajet en favori pour le retrouver rapidement & Moyenne & 2 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  \rowcolor{wincyan!8}
+  US12 & Passager & Consulter l'historique de mes trajets précédents & Moyenne & 2 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  US13 & Passager & Noter un trajet de 1 à 5 étoiles et laisser un commentaire & Moyenne & 2 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  \rowcolor{wincyan!8}
+  US14 & Passager & Soumettre une réclamation concernant un trajet ou un conducteur & Moyenne & 2 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  US15 & Admin & Gérer la flotte de bus (ajout, modification, suppression) & Moyenne & 2 & \textcolor{wingreen}{\checkmark\ Terminé} \\[4pt]
+  \rowcolor{wincyan!8}
+  US16 & Admin & Traiter les réclamations des passagers et envoyer des réponses & Faible & 2 & \textcolor{wingreen}{\checkmark\ Terminé} \\
+  \bottomrule
+\end{longtable}
+
+\section{Méthodologie de Développement — Scrum}
+
+La réussite de WinLkar repose autant sur la méthode de travail adoptée que sur les compétences techniques. Nous avons choisi la méthode agile \textbf{Scrum}, particulièrement adaptée aux projets de développement logiciel impliquant une équipe de taille moyenne et des exigences susceptibles d'évoluer.
+
+
+\subsection{Les rôles Scrum dans WinLkar}
+
+\begin{itemize}
+  \item \textbf{Product Owner (Administration ISITCOM)} : définit les priorités du Product Backlog et valide les fonctionnalités livrées.
+  \item \textbf{Scrum Master (Sadok Belhadj)} : facilite le processus Scrum, élimine les obstacles et anime les cérémonies.
+  \item \textbf{Équipe de développement (4 membres)} : auto-organisée, responsable de la conception, réalisation et tests.
+\end{itemize}
+
+\subsection{Planification des Sprints}
+
+\begin{table}[H]
+  \centering
+  \caption{Planification des sprints WinLkar}
+  \label{tab:sprints}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Sprint} & \textbf{Durée} & \textbf{Contenu principal} \\
+    \midrule
+    Sprint 0 & 1 semaine & Initialisation, architecture, configuration Firebase et Android Studio, Product Backlog \\
+    Sprint 1 & 3 semaines & Authentification, interface Android (passager/conducteur), Firebase Realtime DB, Google Maps \\
+    Sprint 2 & 3 semaines & Backend Google Cloud Platform, Google Maps API, réclamations, notation, historique\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Ce chapitre a présenté la conception complète du projet WinLkar : diagrammes UML, modélisation des données, besoins fonctionnels et non fonctionnels, Product Backlog de 16 user stories, et la méthodologie Scrum adoptée. Les deux sprints de développement sont détaillés dans les chapitres suivants.
+
+%=========================================================
+\chapter{Réalisation — Sprint 1}
+%=========================================================
+
+\section{Introduction}
+
+Ce chapitre présente les fonctionnalités développées durant le Sprint 1, qui constitue le cœur de l'application WinLkar : l'interface passager avec suivi temps réel des bus et l'interface conducteur avec partage de position GPS via Firebase Realtime Database.
+
+L'objectif principal du Sprint 1 était de développer les fonctionnalités core de l'application Android permettant le suivi en temps réel des bus par les passagers et la déclaration de trajet par les conducteurs via Firebase Realtime Database, le tout sans backend supplémentaire dans un premier temps.
+
+\section{Backlog du Sprint 1}
+
+Le Sprint 1 couvre les 9 premières user stories du Product Backlog (US01 à US09), axées sur les fonctionnalités core Android et Firebase.
+
+\begin{table}[H]
+  \centering
+  \caption{Product Backlog — Sprint 1}
+  \label{tab:backlog-sprint1}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{>{\centering\bfseries}p{1cm} >{\centering}p{2.2cm} X >{\centering}p{1.8cm} >{\centering\arraybackslash}p{2cm}}
+    \toprule
+    \textbf{ID} & \textbf{Acteur} & \textbf{Description} & \textbf{Priorité} & \textbf{Statut} \\
+    \midrule
+    \rowcolor{winblue!8}
+    US01 & Passager & Créer un compte pour accéder aux fonctionnalités personnalisées & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    US02 & Passager & Se connecter à mon espace personnel avec mes identifiants & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \rowcolor{winblue!8}
+    US03 & Conducteur & Gérer mes trajets et partager ma position GPS en temps réel & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    US04 & Conducteur & Sélectionner un itinéraire via Google Places Autocomplete & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \rowcolor{winblue!8}
+    US05 & Conducteur & Partager ma position GPS en continu toutes les 3 secondes & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    US06 & Passager & Voir tous les bus actifs sur une carte Google Maps interactive & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \rowcolor{winblue!8}
+    US07 & Passager & Voir l'ETA estimé vers chaque arrêt (formule de Haversine) & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    US08 & Admin & Gérer les utilisateurs (conducteurs, bus) depuis le tableau de bord & Élevée & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \rowcolor{winblue!8}
+    US09 & Conducteur & Terminer un trajet et retirer automatiquement le bus de la liste active & Moyenne & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conception}
+
+\subsection{Diagramme de Cas d'Utilisation — Sprint 1}
+
+Ce diagramme détaille les cas d'utilisation implémentés lors du Sprint 1, correspondant aux fonctionnalités cœur de l'application Android.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/diagramme_cas_utilisation.png}
+  \caption{Diagramme de cas d'utilisations - Sprint 1}
+  \label{fig:seq-passager}
+\end{figure}
+
+\subsection{Diagrammes de Séquence — Sprint 1}
+
+Les diagrammes de séquence ci-dessous illustrent les principaux flux du Sprint 1 : l'authentification de l'administrateur, le démarrage d'un trajet par le conducteur, le suivi en direct côté passager, et l'envoi de feedback.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/diagsec2_4.png}
+  \caption{Diagramme de séquence — Connexion Admin}
+  \label{fig:seq-auth}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/sequence_2_demarrer_trajet.png}
+  \caption{Diagramme de séquence — Démarrer un trajet (Conducteur)}
+  \label{fig:seq-gps}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/sequence_3_suivi_passager.png}
+  \caption{Diagramme de séquence — Suivi en direct (Passager)}
+  \label{fig:seq-passager}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/sequence_4_feedback.png}
+  \caption{Diagramme de séquence — Envoi de feedback}
+  \label{fig:seq-feedback}
+\end{figure}
+
+\section{Réalisation}
+
+L'interface WinLkar adopte un design sombre (dark theme) avec une palette de couleurs bleue et cyan, offrant une lisibilité optimale en toutes conditions, notamment en extérieur sous le soleil.
+
+L'écran d'accueil permet à l'utilisateur de choisir son rôle parmi trois options : \textbf{Passager}, \textbf{Conducteur} et \textbf{Administrateur}. Chaque option est représentée par une icône distinctive accompagnée d'une courte description de ses fonctionnalités. Un badge \textbf{LIVE} affiché dans le coin supérieur droit indique que le système est connecté à Firebase et diffuse des données en temps réel. L'écran de connexion du conducteur présente un formulaire sécurisé composé d'un champ identifiant et d'un champ mot de passe avec option de visibilité. Le portail administrateur dispose d'un écran dédié demandant un Admin ID et un mot de passe, avec un bouton \textit{Authorize Access} qui vérifie les identifiants via Firebase Authentication avant d'ouvrir le tableau de bord.
+
+\section{Interface Passager}
+
+\subsection{Liste des Stations}
+
+L'écran \textbf{All Stations} affiche la liste complète des stations disponibles dans la région de Sousse. Chaque station est présentée avec son nom et le statut des bus actifs (\textit{No active buses} lorsqu'aucun bus n'est en service). Une barre de recherche en haut de l'écran permet de filtrer rapidement les stations par nom. Un bouton \textit{Open Map} permet d'accéder directement à la carte interactive centrée sur la station sélectionnée.
+
+Les stations implémentées couvrent l'ensemble de la région côtière de Sousse : Sousse Centrale (35.8282°N, 10.6358°E), Trocadero, Sahloul, Sousse Riadh, Hammam Sousse, Port El Kantaoui, Akouda, Kalaa Sghira, M'saken et Monastir Airport.
+
+\subsection{Carte interactive et suivi en temps réel}
+
+L'interface passager (PassengerActivity) est le cœur de l'application. Elle affiche une carte Google Maps interactive avec :
+
+\begin{itemize}
+  \item Les marqueurs de tous les bus actifs, mis à jour en temps réel via Firebase.
+  \item Les marqueurs des stations prédéfinies.
+  \item Un InfoWindow s'affichant au clic sur un bus, montrant l'ID du bus, l'itinéraire et l'ETA.
+  \item Un tracé de polyline indiquant l'itinéraire du bus sélectionné.
+  \item Une animation de déplacement des marqueurs de bus entre deux positions GPS.
+\end{itemize}
+
+\section{Code Source Java — Extraits Essentiels}
+\label{sec:code-java}
+
+Cette section présente les deux extraits de code les plus représentatifs de l'implémentation Android.
+
+\subsection{PassengerActivity.java — Listener Firebase temps réel}
+
+L'interface passager utilise un \texttt{ChildEventListener} pour réagir immédiatement à l'ajout, la modification ou la suppression de bus actifs dans Firebase. La méthode \texttt{setupFirebaseListener()} obtient une référence vers le nœud \texttt{activeTrips} dans Firebase Realtime Database. Trois callbacks sont implémentés : \texttt{onChildAdded} qui détecte l'apparition d'un nouveau bus actif et appelle \texttt{addOrUpdateBusMarker()} pour l'afficher sur la carte, \texttt{onChildChanged} qui met à jour la position du marqueur dès que les coordonnées GPS changent, et \texttt{onChildRemoved} qui supprime le marqueur de la carte et retire le bus de la liste locale lorsque le conducteur termine son trajet. Ce mécanisme garantit une synchronisation en temps réel sans aucune requête de polling.
+
+\subsection{Calcul de l'ETA — Formule de Haversine}
+
+L'ETA (Estimated Time of Arrival) est calculé côté client à partir de la formule de Haversine et d'une vitesse moyenne de 25 km/h. La méthode \texttt{calculateETA()} reçoit la position courante du bus et la position de la station cible, toutes deux exprimées en latitude/longitude. Elle convertit les coordonnées en radians, calcule les différences angulaires, puis applique la formule de Haversine pour obtenir la distance en kilomètres sur la surface sphérique de la Terre (rayon de 6 371 km). Le temps d'arrivée estimé est ensuite déduit en divisant cette distance par la vitesse moyenne de 25 km/h et en convertissant le résultat en minutes.
+
+\section{Interface Conducteur}
+
+\subsection{Fonctionnalités implémentées}
+
+L'interface conducteur (DriverActivity) offre les fonctionnalités suivantes :
+
+\begin{itemize}
+  \item \textbf{Sélection du départ et de l'arrivée} via Google Places Autocomplete.
+  \item \textbf{Saisie ou génération automatique} d'un identifiant de bus (UUID).
+  \item \textbf{Démarrage du trajet} : écriture dans Firebase sous \texttt{activeTrips/\{busId\}}.
+  \item \textbf{Publication continue de la position GPS} via FusedLocationProviderClient, toutes les 3 secondes.
+  \item \textbf{Affichage du marqueur bus} sur la carte avec mise à jour en temps réel.
+  \item \textbf{Fin du trajet} : suppression de l'entrée Firebase et arrêt du service GPS.
+\end{itemize}
+
+\section{Calcul de l'ETA}
+
+L'ETA est calculé côté client à partir de la formule de Haversine pour la distance et d'une vitesse moyenne de 25 km/h. La méthode convertit les coordonnées GPS du bus et de la station en radians, calcule les différences de latitude et de longitude, puis applique la formule afin d'obtenir la distance réelle en kilomètres sur la surface terrestre. Le résultat est ensuite converti en minutes en le divisant par la vitesse moyenne de déplacement du bus.
+
+\section{Modèle de Données Firebase}
+
+\begin{table}[H]
+  \centering
+  \caption{Structure du nœud activeTrips dans Firebase}
+  \label{tab:firebase-struct}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Champ} & \textbf{Type} & \textbf{Description} \\
+    \midrule
+    busId & String & Identifiant unique du bus (ex: BUS-UUID) \\
+    routeFrom & String & Point de départ du trajet \\
+    routeTo & String & Point d'arrivée du trajet \\
+    routeDescription & String & Description textuelle de l'itinéraire \\
+    lat & Double & Latitude courante du bus \\
+    lng & Double & Longitude courante du bus \\
+    lastUpdated & Long & Timestamp Unix de la dernière mise à jour GPS \\
+    active & Boolean & Indique si le bus est actuellement en service \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Tests et Validation}
+
+Les tests du Sprint 1 ont été réalisés sur :
+\begin{itemize}
+  \item \textbf{Émulateur Android} (API 34, Pixel 6) via Android Studio.
+  \item \textbf{Appareil physique} (Samsung Galaxy A54, Android 14).
+  \item \textbf{Simulation de position GPS} via l'émulateur pour tester le déplacement des marqueurs.
+  \item \textbf{Tests multi-clients} : un conducteur sur appareil physique + un passager sur émulateur pour vérifier la synchronisation en temps réel.
+\end{itemize}
+
+\section{Sprint 1 Review}
+
+\begin{table}[H]
+  \centering
+  \caption{Bilan du Sprint 1}
+  \label{tab:sprint1-review}
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Élément} & \textbf{Détail} \\
+    \midrule
+    User stories terminées & US01 -- US09 (9/9) \\
+    Démo réalisée & Oui — sur émulateur et appareil physique \\
+    Retours équipe & Interface conducteur intuitive, ETA à affiner \\
+    Points à améliorer & Précision du calcul ETA, gestion erreurs réseau \\
+    Vélocité & 34 story points complétés \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Le Sprint 1 a permis de développer et valider les fonctionnalités essentielles de WinLkar : le suivi GPS temps réel via Firebase, la carte interactive passager, et l'interface conducteur. Toutes les 9 user stories du Sprint 1 ont été complétées. Le Sprint 2 étendra ces fonctionnalités avec un backend API complet.
+
+%=========================================================
+\chapter{Réalisation — Sprint 2}
+%=========================================================
+
+\section{Introduction}
+
+Le Sprint 2 est consacré au développement du backend de Google Cloud et à l'intégration des fonctionnalités avancées : authentification sécurisée, gestion des conducteurs et des bus par l'administrateur, système de feedbacks, et architecture complète de l'API.
+
+L'objectif du Sprint 2 était de développer le backend API Google Maps avec authentification de Google Firebase BD, gestion complète des entités (conducteurs, bus, trajets, réclamations), et d'intégrer l'interface administrateur Android avec Firebase.
+
+\section{Backlog du Sprint 2}
+
+Le Sprint 2 couvre les user stories US10 à US16, axées sur les services backend et les interactions utilisateur avancées.
+
+\begin{table}[H]
+  \centering
+  \caption{Product Backlog — Sprint 2}
+  \label{tab:backlog-sprint2}
+  \renewcommand{\arraystretch}{1.4}
+  \begin{tabularx}{\textwidth}{>{\centering\bfseries}p{1cm} >{\centering}p{2.2cm} X >{\centering}p{1.8cm} >{\centering\arraybackslash}p{2cm}}
+    \toprule
+    \textbf{ID} & \textbf{Acteur} & \textbf{Description} & \textbf{Priorité} & \textbf{Statut} \\
+    \midrule
+    \rowcolor{wincyan!10}
+    US10 & Passager & Trouver les bus les plus proches de ma position géographique & Moyenne & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    US11 & Passager & Ajouter un trajet en favori pour le retrouver rapidement & Moyenne & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \rowcolor{wincyan!10}
+    US12 & Passager & Consulter l'historique de mes trajets précédents & Moyenne & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    US13 & Passager & Noter un trajet de 1 à 5 étoiles et laisser un commentaire & Moyenne & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \rowcolor{wincyan!10}
+    US14 & Passager & Soumettre une réclamation concernant un trajet ou un conducteur & Moyenne & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    US15 & Admin & Gérer la flotte de bus (ajout, modification, suppression) & Moyenne & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \rowcolor{wincyan!10}
+    US16 & Admin & Traiter les réclamations des passagers et envoyer des réponses & Faible & \textcolor{wingreen}{\checkmark\ Terminé} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conception}
+
+\subsection{Diagramme de Cas d'Utilisation — Sprint 2}
+
+Ce diagramme illustre les cas d'utilisation spécifiques au Sprint 2, centré sur le backend API et les fonctionnalités avancées.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{digrame de cas sprint2 .png}
+  \caption{ Diagramme de cas d’utilisation — Sprint 2}
+  \label{fig:seq-feedback}
+\end{figure}
+
+
+\subsection{Architecture Backend — Diagramme de Séquence JWT}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{diagrame de sqence authenfication.png}
+  \caption{  Diagramme de séquence — Authentification Firebase}
+  \label{fig:seq-feedback}
+\end{figure}
+
+\section{Réalisation}
+
+Le backend suit le pattern Model-View-Controller (MVC). Le projet est organisé en plusieurs dossiers distincts : \texttt{config/} regroupe les fichiers de connexion à Firebase DB,la configuration de google Cloud Platform. Le dossier \texttt{models/} contient les schémas Mongoose pour chaque entité : \texttt{User}, \texttt{Bus}, \texttt{Driver}, \texttt{Trip}, \texttt{TripRating} et \texttt{Complaint}. Les \texttt{controllers/} orchestrent la logique métier pour l'authentification, les trajets et les fonctions administrateur. Le dossier \texttt{services/} isole les services réutilisables tels que le calcul d'ETA et l'envoi de notifications. Les \texttt{routes/} définissent les points d'entrée HTTP de l'API, le dossier \texttt{middleware/} contient la vérification de BD, la gestion des rôles et le rate limiting, et \texttt{sockets/} gère les événements de GPS en temps réel.
+
+\subsection{Authentification et sécurité}
+
+L'authentification est implémentée avec les mécanismes suivants :
+
+\begin{itemize}
+  \item \textbf{Java} (12 rounds) pour le hashage des mots de passe.
+  \item \textbf{Tokens Firebase} contenant l'identifiant utilisateur et son rôle, avec expiration à 7 jours.
+  \item \textbf{FIrebase} vérifiant le token Bearer à chaque requête protégée.
+\end{itemize}
+
+Le middleware d'authentification BD a été implémenté dans le fichier \texttt{middleware/jwt.js}. À chaque requête protégée, il extrait le token Bearer depuis l'en-tête \texttt{Authorization}. Si l'en-tête est absent ou mal formé, une erreur 401 est immédiatement renvoyée au client. Dans le cas contraire, le token est vérifié à l'aide de la clé secrète \texttt{JWT\_SECRET} stockée dans les variables d'environnement. En cas de succès, les informations décodées (identifiant utilisateur, rôle) sont attachées à l'objet requête \texttt{req.user} et transmises au contrôleur suivant. Si le token est invalide ou expiré, une erreur 401 est renvoyée.
+
+\section{Interface Administrateur}
+
+\subsection{Fonctionnalités de l'AdminActivity}
+
+L'interface administrateur (AdminActivity) offre un tableau de bord complet directement dans l'application Android. Les fonctionnalités implémentées sont :
+
+\begin{itemize}
+  \item \textbf{Gestion des trajets actifs} : liste en temps réel de tous les bus en service, avec possibilité de les supprimer manuellement.
+  \item \textbf{Gestion des bus} : ajout, modification et suppression de bus de la flotte.
+  \item \textbf{Gestion des conducteurs} : ajout, modification et suppression de comptes conducteurs.
+  \item \textbf{Consultation des feedbacks} : liste de tous les feedbacks soumis par les conducteurs.
+\end{itemize}
+
+\subsection{Portail d'accès administrateur}
+
+L'accès au portail administrateur est sécurisé par un écran de connexion dédié qui demande un Admin ID et un mot de passe. Lors de la soumission, l'application vérifie les identifiants via Firebase Authentication : si les informations sont correctes, l'utilisateur est redirigé vers le tableau de bord administrateur où les méthodes \texttt{loadBuses()} et \texttt{loadDrivers()} sont immédiatement appelées pour charger les données depuis Firebase. En cas d'échec, un message \textit{Toast} signale des identifiants invalides.
+
+\section{Structure de la Base de Données Firebase}
+
+\begin{table}[H]
+  \centering
+  \caption{Structure complète des données Firebase}
+  \label{tab:firebase-complete}
+  \begin{tabularx}{\textwidth}{l l X}
+    \toprule
+    \textbf{Nœud} & \textbf{Accès} & \textbf{Description} \\
+    \midrule
+    activeTrips/ & Public & Positions GPS temps réel des bus actifs \\
+    buses/ & Admin & Informations sur les bus de la flotte \\
+    drivers/ & Admin & Comptes des conducteurs \\
+    stations/ & Public & Liste des arrêts de bus \\
+    feedbacks/ & Public & Feedbacks soumis par les conducteurs \\
+    ratings/ & Public & Notes et commentaires des passagers \\
+    complaints/ & Admin & Réclamations des passagers \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Service de Géolocalisation}
+
+Le service de géolocalisation backend permet de trouver les bus actifs les plus proches d'une position donnée :
+
+\begin{itemize}
+  \item Utilisation de l'index MongoDB \texttt{2dsphere} pour les requêtes géospatiales.
+  \item Opérateur MongoDB \texttt{\$near} pour rechercher les bus dans un rayon configurable.
+  \item Calcul de distance client-serveur avec la \textbf{formule de Haversine}.
+  \item Cache \textbf{Redis} pendant 30 secondes pour les requêtes géospatiales fréquentes.
+  \item Tri des résultats par distance croissante.
+\end{itemize}
+
+\section{Service ETA Backend}
+
+Le service ETA backend, implémenté dans \texttt{services/etaService.js}, calcule le temps d'arrivée estimé pour chaque station sur l'itinéraire d'un bus. Il définit d'abord une fonction \texttt{haversineDistance()} qui calcule la distance en kilomètres entre deux points GPS en appliquant la formule de Haversine sur un rayon terrestre de 6 371 km. La fonction principale \texttt{calculateETAs()} reçoit la position actuelle du bus et la liste des stations, les trie par ordre d'arrêt, puis pour chaque station calcule la distance et en déduit l'ETA en minutes en supposant une vitesse moyenne de 25 km/h. Elle retourne un tableau enrichi comprenant la distance en kilomètres et l'ETA arrondi à la minute pour chaque arrêt.
+
+\section{API REST — Endpoints principaux}
+
+\begin{table}[H]
+  \centering
+  \caption{Principaux endpoints de l'API REST WinLkar}
+  \label{tab:api-endpoints}
+  \begin{tabularx}{\textwidth}{l l l X}
+    \toprule
+    \textbf{Méthode} & \textbf{Endpoint} & \textbf{Auth} & \textbf{Description} \\
+    \midrule
+    POST & /api/auth/login & Non & Connexion utilisateur \\
+    POST & /api/auth/register & Non & Création de compte \\
+    GET & /api/trips/active & Non & Liste des trajets actifs \\
+    GET & /api/trips/nearby & Non & Bus à proximité \\
+    POST & /api/trips/start & Driver & Démarrer un trajet \\
+    PUT & /api/trips/:id/location & Driver & Mettre à jour la position \\
+    POST & /api/trips/:id/end & Driver & Terminer un trajet \\
+    GET & /api/buses & Admin & Liste des bus \\
+    POST & /api/buses & Admin & Ajouter un bus \\
+    DELETE & /api/buses/:id & Admin & Supprimer un bus \\
+    GET & /api/drivers & Admin & Liste des conducteurs \\
+    POST & /api/complaints & User & Soumettre une réclamation \\
+    GET & /api/complaints & Admin & Liste des réclamations \\
+    POST & /api/ratings & User & Noter un trajet \\
+    GET & /api/stations & Non & Liste des stations \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Déploiement avec Google Cloud Platforme}
+
+Le backend est déployable via Google Cloud Platform avec trois services orchestrés. Le service principal \texttt{app} construit l'image Gradle à partir du \texttt{Android Studio} local, expose le port 3000, et reçoit les variables d'environnement nécessaires : l'URI de connexion Firebase, l'URL Redis et la clé secrète BD. Il dépend des services \texttt{mongo} et \texttt{redis}, qui démarrent avant lui. Le service \texttt{mongo} utilise l'image officielle Firebase  et monte un volume persistant pour conserver les données entre les redémarrages. Le service \texttt{redis} repose sur l'image officielle Alpine, légère et optimisée pour la production.
+
+\section{Tests et Documentation}
+
+\subsection{Documentation de Google Cloud}
+
+La documentation API est automatiquement générée et disponible à l'URL \texttt{https://cloud.google.com}. Elle permet aux développeurs front-end de tester les endpoints directement depuis le navigateur.
+
+\section{Sprint 2 Review}
+
+\begin{table}[H]
+  \centering
+  \caption{Bilan du Sprint 2}
+  \label{tab:sprint2-review}
+  \begin{tabularx}{\textwidth}{l X}
+    \toprule
+    \textbf{Élément} & \textbf{Détail} \\
+    \midrule
+    User stories terminées & US10 -- US16 (7/7) \\
+    Tests API & Tous les endpoints testés avec Google Cloud \\
+    Documentation & Google Maps disponible à /api/docs \\
+    Déploiement & BD fonctionnel (Firebase + Google Cloud Platform) \\
+    Retours équipe & API complète et documentée \\
+    Vélocité & 28 story points complétés \\
+    Total projet & 16/16 user stories, 62 story points \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Le Sprint 2 a complété l'architecture backend de WinLkar. L'ensemble des 16 user stories définies dans le Product Backlog ont été réalisées avec succès sur les deux sprints, pour un total de 62 story points. L'application est désormais fonctionnelle de bout en bout.
+
+%=========================================================
+\chapter*{Conclusion Générale}
+\addcontentsline{toc}{chapter}{Conclusion Générale}
+%=========================================================
+
+Ce projet de fin d'année nous a permis de concevoir et développer \textbf{WinLkar}, une application mobile Android complète de suivi de bus en temps réel, adaptée au contexte tunisien et particulièrement à la région de Sousse.
+
+\section*{Bilan technique}
+
+Sur le plan technique, ce projet nous a permis de maîtriser :
+\begin{itemize}
+  \item Le \textbf{développement Android natif en Java} avec les dernières APIs (ViewBinding, FusedLocationProviderClient, RecyclerView).
+  \item \textbf{Firebase Realtime Database} pour la synchronisation GPS temps réel avec une latence inférieure à 500ms.
+  \item \textbf{Firebase Authentication} pour la gestion sécurisée des comptes.
+  \item \textbf{Google Maps SDK} et \textbf{Google Places API} pour les fonctionnalités cartographiques.
+  \item Le développement backend avec \textbf{Google Cloud Platform}, \textbf{Firebase} et \textbf{Google Maps}.
+  \item La conteneurisation avec \textbf{Android Studio}.
+  \item La méthode agile \textbf{Scrum} appliquée à un projet de 6 développeurs.
+\end{itemize}
+
+\section*{Bilan méthodologique}
+
+La méthode Scrum a permis de structurer notre travail efficacement et de livrer des fonctionnalités de manière itérative. Le Product Backlog de 16 user stories a été entièrement complété en deux sprints de 3 semaines chacun. La collaboration via GitHub a fluidifié le travail en parallèle.
+
+\section*{Bilan humain}
+
+Ce projet a été une formidable expérience de travail en équipe. La répartition claire des rôles, la communication régulière et l'entraide entre les membres de l'équipe ont été déterminantes dans la réussite du projet.
+
+\section*{Perspectives}
+
+Des améliorations futures pourraient inclure :
+\begin{itemize}
+  \item Amélioration de la précision des ETA avec des données de trafic en temps réel (Google Traffic API).
+  \item Ajout d'un système de \textbf{notification push} (Firebase Cloud Messaging) pour alerter les passagers à l'approche d'un bus.
+  \item Intégration d'un \textbf{système de paiement mobile} pour l'achat de tickets en ligne.
+  \item Déploiement sur le \textbf{Google Play Store} pour une utilisation publique à Sousse.
+  \item Intégration avec les données officielles de la \textbf{STS} (Société de Transport de Sousse).
+  \item Développement d'une version iOS avec Flutter pour couvrir l'ensemble du marché mobile.
+\end{itemize}
+
+WinLkar représente une solution concrète et opérationnelle pour améliorer l'expérience des usagers des transports en commun à Sousse. Nous espérons qu'il constituera une base solide pour de futures extensions et pourra, à terme, contribuer à la modernisation des transports publics en Tunisie.
+
+\vspace{1cm}
+\begin{flushright}
+  \textit{--- Fin du rapport ---}
+\end{flushright}
+
+%--- Bibliographie ---
+\chapter*{Bibliographie et Webographie}
+\addcontentsline{toc}{chapter}{Bibliographie et Webographie}
+
+\begin{enumerate}
+  \item Android Developers. \textit{Android Developer Documentation}. Google LLC, 2025. \url{https://developer.android.com/docs}
+  \item Firebase. \textit{Firebase Realtime Database Documentation}. Google LLC, 2025. \url{https://firebase.google.com/docs/database}
+  \item Firebase. \textit{Firebase Authentication Documentation}. Google LLC, 2025. \url{https://firebase.google.com/docs/auth}
+  \item Google. \textit{Maps SDK for Android Developer Guide}. Google LLC, 2025. \url{https://developers.google.com/maps/documentation/android-sdk}
+  \item Google. \textit{Places SDK for Android}. Google LLC, 2025. \url{https://developers.google.com/maps/documentation/places/android-sdk}
+  \item Schwaber K., Sutherland J. \textit{The Scrum Guide}. Scrum.org, 2020. \url{https://scrumguides.org}
+  \item Fielding, R. T. \textit{Architectural Styles and the Design of Network-based Software Architectures}. University of California, Irvine, 2000.
+  \item Booch, G., Rumbaugh, J., Jacobson, I. \textit{The Unified Modeling Language User Guide}. Addison-Wesley, 1999.
+
+\end{enumerate}
+
+%--- Annexes ---
+\appendix
+\chapter{Annexe A — Configuration Firebase}
+
+\section{google-services.json}
+
+Le fichier \texttt{google-services.json} contient la configuration Firebase nécessaire à l'application Android. Il doit être placé dans le répertoire \texttt{app/} du projet. Ce fichier JSON est structuré autour de trois sections principales : \texttt{project\_info} qui regroupe le numéro de projet, son identifiant unique (\texttt{winlkar-app}) et le nom du bucket de stockage Firebase. La section \texttt{client} contient les informations spécifiques à l'application Android, notamment le \texttt{mobilesdk\_app\_id} généré par Firebase et le \texttt{package\_name} de l'application (\texttt{com.winlkarr.app}). Enfin, le champ \texttt{configuration\_version} indique la version du schéma du fichier de configuration.
+
+\section{Règles de sécurité Firebase}
+
+Les règles de sécurité Firebase Realtime Database définissent les droits d'accès en lecture et en écriture pour chaque nœud de la base. Le nœud \texttt{activeTrips} est accessible en lecture publique, permettant à tous les passagers de consulter les positions des bus, mais l'écriture est restreinte aux utilisateurs authentifiés. Les nœuds \texttt{buses} et \texttt{drivers} requièrent une authentification pour la lecture, et l'écriture est réservée aux administrateurs identifiés par le rôle \texttt{admin} dans le token Firebase. Le nœud \texttt{feedbacks} autorise la lecture et l'écriture à tout utilisateur authentifié, qu'il soit passager, conducteur ou administrateur.
+
+\chapter{Annexe B — Description des Interfaces de l'Application}
+
+Cette annexe décrit les principales interfaces de l'application WinLkar telles qu'elles ont été implémentées lors du Sprint 1.
+
+\textbf{Écran d'accueil — Sélection du rôle :} Au lancement de l'application, l'utilisateur est accueilli par un écran sobre sur fond sombre présentant trois cartes cliquables correspondant aux trois rôles disponibles : Passager (\textit{Track buses in real-time}), Conducteur (\textit{Manage and broadcast your trip}) et Administrateur (\textit{System control panel}). Chaque carte affiche une icône colorée distinctive. Un badge vert \textbf{LIVE} dans le coin supérieur droit confirme la connexion active à Firebase.
+
+\textbf{Écran de liste des stations :} Accessible depuis le rôle Passager, cet écran affiche la liste complète des arrêts de bus de la région de Sousse sous forme de cartes. Chaque élément indique le nom de la station et son statut (\textit{No active buses} si aucun bus n'est en service). Une barre de recherche en haut de l'écran et un bouton \textit{Open Map} permettent respectivement de filtrer les stations et d'afficher leur position sur la carte.
+
+\textbf{Écran de connexion du conducteur :} Cet écran présente un formulaire de connexion composé d'un champ \textit{Username} et d'un champ \textit{Password} avec icône de visibilité. Un bouton \textit{Sign In} soumet les identifiants à Firebase Authentication. En cas de succès, le conducteur est redirigé vers son tableau de bord de gestion de trajet.
+
+\chapter{Annexe C — Glossaire}
+
+\begin{description}
+  \item[API REST] Interface de programmation applicative basée sur le style d'architecture REST (Representational State Transfer).
+  \item[bcrypt] Algorithme de hashage de mots de passe conçu pour être lent et résistant aux attaques par force brute.
+  \item[ETA] Estimated Time of Arrival — temps d'arrivée estimé.
+  \item[Firebase] Plateforme de développement mobile et web de Google.
+  \item[GPS] Global Positioning System — système de positionnement par satellite.
+  \item[Haversine] Formule mathématique permettant de calculer la distance entre deux points sur une sphère à partir de leurs coordonnées géographiques.
+  \item[JWT] JSON Web Token — standard ouvert d'authentification par jeton.
+  \item[MVC] Modèle-Vue-Contrôleur — patron d'architecture logicielle.
+  \item[NoSQL] Base de données non relationnelle.
+  \item[Scrum] Méthode agile de gestion de projet.
+  \item[SDK] Software Development Kit — kit de développement logiciel.
+
+\end{description}
+
+\end{document}
